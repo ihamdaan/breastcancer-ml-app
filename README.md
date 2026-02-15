@@ -115,13 +115,13 @@ The deployed app satisfies all required features and includes several additions:
 | Model Dropdown | ✅ Required | Select from all 6 implemented classifiers |
 | Evaluation Metrics | ✅ Required | Accuracy, AUC, Precision, Recall, F1, MCC as metric cards |
 | Confusion Matrix | ✅ Required | Dark-themed heatmap (Malignant vs Benign) |
-| Classification Report | ✅ Extra | Per-class precision/recall/F1 table |
-| Probability Distribution | ✅ Extra | Prediction confidence histogram split by class |
-| Download Test CSV | ✅ Extra | Pre-split test set downloadable directly from sidebar |
-| Comparison Table | ✅ Extra | All 6 models side-by-side, best values highlighted green |
-| Bar Chart Comparison | ✅ Extra | Per-metric visual comparison with value labels |
-| Dataset Explorer | ✅ Extra | Sample data, class distribution pie chart, feature statistics |
-| Download Predictions | ✅ Extra | Export predictions + probabilities as CSV |
+| Classification Report | ✅ Supplemental | Per-class precision/recall/F1 table |
+| Probability Distribution | ✅ Supplemental | Prediction confidence histogram split by class |
+| Download Test CSV | ✅ Supplemental | Pre-split test set downloadable directly from sidebar |
+| Comparison Table | ✅ Supplemental | All 6 models side-by-side, best values highlighted green |
+| Bar Chart Comparison | ✅ Supplemental | Per-metric visual comparison with value labels |
+| Dataset Explorer | ✅ Supplemental | Sample data, class distribution pie chart, feature statistics |
+| Download Predictions | ✅ Supplemental | Export predictions + probabilities as CSV |
 
 ---
 
@@ -179,13 +179,6 @@ The app will open at `http://localhost:8501`
 **Platform:** Streamlit Community Cloud (Free Tier)
 
 **Live URL:** [https://YOUR-APP.streamlit.app](https://YOUR-APP.streamlit.app)
-
-Deployment steps:
-1. Push all code to this GitHub repository
-2. Visit [streamlit.io/cloud](https://streamlit.io/cloud) → Sign in with GitHub
-3. Click **New App** → Select `ihamdaan/breastcancer-ml-app`
-4. Branch: `main` · App file: `app.py`
-5. Click **Deploy** — live in ~2 minutes
 
 > If the app goes to sleep (Streamlit free tier), click **"Wake up"** and wait ~60 seconds.
 

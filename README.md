@@ -2,9 +2,9 @@
 
 **M.Tech (AIML/DSE) · Machine Learning Assignment 2 · BITS Pilani WILP**
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://202505440-breastcancer-ml.streamlit.app/)
 
-> **Live App →** [https://YOUR-APP.streamlit.app](https://YOUR-APP.streamlit.app)
+> **Live App →** [https://202505440-breastcancer-ml.streamlit.app/](https://202505440-breastcancer-ml.streamlit.app/)
 
 ---
 
@@ -178,7 +178,7 @@ The app will open at `http://localhost:8501`
 
 **Platform:** Streamlit Community Cloud (Free Tier)
 
-**Live URL:** [https://YOUR-APP.streamlit.app](https://YOUR-APP.streamlit.app)
+**Live URL:** [https://202505440-breastcancer-ml.streamlit.app/](https://202505440-breastcancer-ml.streamlit.app/)
 
 > If the app goes to sleep (Streamlit free tier), click **"Wake up"** and wait ~60 seconds.
 

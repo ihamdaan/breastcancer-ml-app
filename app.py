@@ -3,29 +3,21 @@ import pickle
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, classification_report
 
 st.set_page_config(page_title="Breast Cancer App")
 
 st.title("Breast Cancer Classification App")
 
-# ----------------------------
-# Load saved models
-# ----------------------------
 with open("model/saved_models.pkl", "rb") as f:
     models, scaler, results, feature_names = pickle.load(f)
 
-# ----------------------------
-# Display model comparison table
-# ----------------------------
 st.subheader("Model Performance Comparison")
 
 metrics_df = pd.DataFrame(results).T
 st.dataframe(metrics_df, use_container_width=True)
 
-# ----------------------------
-# CSV Format Instructions
-# ----------------------------
+
 st.markdown("""
 ### 📄 Test CSV Format Guidelines
 - Must contain **30 feature columns**
@@ -34,26 +26,16 @@ st.markdown("""
 - Extra columns (like index) will be ignored automatically
 """)
 
-# ----------------------------
-# Feature Names Dropdown
-# ----------------------------
 with st.expander("🔎 Click to View Required Feature Column Names"):
     st.write("Your CSV must contain the following 30 feature columns:")
     for i, feature in enumerate(feature_names, 1):
         st.write(f"{i}. {feature}")
 
-# ----------------------------
-# Model selection
-# ----------------------------
 selected_model = st.selectbox(
     "Select Model for Prediction",
     list(models.keys())
 )
 
-
-# ----------------------------
-# File Upload
-# ----------------------------
 uploaded_file = st.file_uploader(
     "Upload Test CSV File",
     type=["csv"]
@@ -66,9 +48,6 @@ if uploaded_file is not None:
     st.write(f"📌 Uploaded file contains **{df.shape[1]} columns**.")
     st.write(f"📌 Model expects **{len(feature_names)} feature columns**.")
 
-    # ----------------------------
-    # Handle target column safely
-    # ----------------------------
     if "target" in df.columns:
         st.info(
             "ℹ️ 'target' column detected. "
@@ -79,16 +58,10 @@ if uploaded_file is not None:
     else:
         y_true = None
 
-    # ----------------------------
-    # Remove accidental index column
-    # ----------------------------
     if "Unnamed: 0" in df.columns:
         st.info("ℹ️ Detected index column 'Unnamed: 0'. Removing internally.")
         df = df.drop(columns=["Unnamed: 0"])
 
-    # ----------------------------
-    # Feature validation
-    # ----------------------------
     missing_features = set(feature_names) - set(df.columns)
     extra_features = set(df.columns) - set(feature_names)
 
@@ -101,10 +74,8 @@ if uploaded_file is not None:
             f"⚠️ Extra columns detected and ignored: {extra_features}"
         )
 
-    # Keep only required features in correct order
     df = df[feature_names]
 
-    # Final safety check
     if df.shape[1] != len(feature_names):
         st.error(
             f"❌ Feature mismatch after cleaning. "
@@ -112,9 +83,6 @@ if uploaded_file is not None:
         )
         st.stop()
 
-    # ----------------------------
-    # Make predictions
-    # ----------------------------
     X = scaler.transform(df.values)
     model = models[selected_model]
     predictions = model.predict(X)
@@ -122,9 +90,6 @@ if uploaded_file is not None:
     st.subheader("Predictions")
     st.write(predictions)
 
-    # ----------------------------
-    # Confusion Matrix (if target exists)
-    # ----------------------------
     if y_true is not None:
         st.subheader("Confusion Matrix")
 
@@ -134,9 +99,18 @@ if uploaded_file is not None:
         ConfusionMatrixDisplay(cm).plot(ax=ax)
         st.pyplot(fig)
 
-        # ----------------------------
-        # Actual vs Predicted Comparison Graph
-        # ----------------------------
+        st.subheader("Classification Report")
+
+        report_dict = classification_report(
+            y_true,
+            predictions,
+            output_dict=True
+        )
+
+        report_df = pd.DataFrame(report_dict).transpose()
+
+        st.dataframe(report_df, use_container_width=True)
+
         st.subheader("Actual vs Predicted Class Distribution")
 
         comparison_df = pd.DataFrame({

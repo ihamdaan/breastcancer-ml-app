@@ -1,6 +1,6 @@
 # Breast Cancer ML Classification Dashboard
 
-**M.Tech (AIML/DSE) · Machine Learning Assignment 2 · BITS Pilani WILP**
+**M.Tech (AIML) · Machine Learning Assignment 2 · BITS Pilani WILP**
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://202505440-breastcancer-ml.streamlit.app)
 
@@ -94,7 +94,7 @@ breastcancer-ml-app/
 ├── README.md               ← This file
 │
 └── data/
-    └── test_data.csv          ← ⭐ Pre-split test set (114 samples, 30 features + target)
+    └── test_data.csv          ← Pre-split test set (114 samples, 30 features + target)
 │                              [Extra effort: included for evaluator convenience]
 │
 └── model/
@@ -132,7 +132,6 @@ The deployed app satisfies all required features and includes several additions:
 git clone https://github.com/ihamdaan/breastcancer-ml-app.git
 cd breastcancer-ml-app
 
-
 # 2. Create virtual environment
 
 # Windows
@@ -140,7 +139,6 @@ python -m venv venv
 
 # Mac / Linux
 python3 -m venv venv
-
 
 # 3. Activate virtual environment
 
@@ -153,18 +151,14 @@ source venv/Scripts/activate
 # Mac / Linux
 source venv/bin/activate
 
-
 # 4. Upgrade pip (recommended)
 python -m pip install --upgrade pip
-
 
 # 5. Install dependencies
 pip install -r requirements.txt
 
-
 # 6. (Optional) Retrain and save models
 python model/train_models.py
-
 
 # 7. Launch the Streamlit app
 streamlit run app.py
